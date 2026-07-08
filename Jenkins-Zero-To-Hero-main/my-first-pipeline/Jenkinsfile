@@ -1,32 +1,11 @@
 pipeline {
     agent any
 
-    environment {
-        RECIPIENTS = 'gnanendrachembeti9398@gmail.com'
-    }
-
     stages {
-
         stage('Test') {
             steps {
                 sh 'echo Hello Jenkins'
             }
-        }
-
-        stage('Notify') {
-            steps {
-                mail to: "${env.RECIPIENTS}",
-                     subject: "Build Successful",
-                     body: "Pipeline completed."
-            }
-        }
-    }
-
-    post {
-        failure {
-            mail to: "${env.RECIPIENTS}",
-                 subject: "Build Failed",
-                 body: "Pipeline failed."
         }
     }
 }
